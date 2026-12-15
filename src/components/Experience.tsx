@@ -19,6 +19,35 @@ interface ExperienceItem {
 
 const experiences: ExperienceItem[] = [
   {
+    id: "liora",
+    logo: "/logos/liora.webp",
+    role: "Product Development & SaaS Development",
+    company: "LIORA",
+    type: "Full-time",
+    period: "Dec 2026 - Present",
+    location: "Remote",
+    description:
+      "Working within the Product Development team at Liora Labs, contributing to the engineering, development, and evolution of software products and SaaS solutions. Focused on building reliable, scalable, and user-centred software products that solve practical problems and create measurable value.",
+    responsibilities: [
+      "End-to-End Product Engineering: Participating in the complete software product lifecycle, from understanding product requirements and translating ideas into technical specifications to implementation, testing, deployment, and continuous improvement.",
+      "Full-Stack Software Development: Engineering scalable, maintainable, and efficient software solutions across frontend and backend architectures, with emphasis on application functionality, performance, and reliability.",
+      "SaaS Product Development: Contributing to the design and development of Software-as-a-Service solutions, including application architecture, feature development, API integrations, database design, and business logic implementation.",
+      "Product Architecture & Engineering: Applying sound engineering principles, design patterns, and architectural decisions to build extensible systems that support evolving product requirements.",
+      "Quality Assurance & Optimization: Implementing and refining software features through testing, debugging, performance optimization, and iterative improvements.",
+      "Collaborative Product Execution: Working alongside the product development team to translate business objectives into functional software capabilities while maintaining engineering standards and delivering meaningful product outcomes.",
+    ],
+    skills: [
+      "Product Engineering",
+      "SaaS Development",
+      "Full-Stack Development",
+      "Product Architecture",
+      "API Integration",
+      "Database Design",
+      "Testing & Debugging",
+      "Performance Optimization",
+    ],
+  },
+  {
     id: "qorelly",
     logo: "/logos/qorelly.webp",
     role: "Software Engineer",
