@@ -74,6 +74,7 @@ export const pageHero = (o: { eyebrow: string; title: string; lead: string; stat
 
 /** Projects with a typographic cover in v2.css (.art-<slug>); the rest show their screenshot. */
 const ART: Record<string, { sub: string; word: string }> = {
+  kruggar: { sub: "Personal AI agent", word: "Kruggar" },
   maiukha: { sub: "AI career coach", word: "Maiukha" },
   chekueit: { sub: "Security verification", word: "Chekue<br>IT" },
   bankspace: { sub: "Digital banking", word: "Bank<br>Space" },

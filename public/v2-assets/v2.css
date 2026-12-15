@@ -203,6 +203,7 @@ section.block { padding-block: 120px 0; }
 .art-word { font: 800 clamp(40px, 9vw, 120px)/0.85 var(--font-poster); letter-spacing: -0.06em; color: rgb(255 255 255 / 0.92); transition: transform .8s var(--ease-out); text-align: center; }
 .art-sub { position: absolute; top: 20px; left: 20px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(255 255 255 / 0.7); }
 .art-maiukha { background: radial-gradient(70% 90% at 30% 20%, #ffb37a, #ff6a2b 55%, #b53d12); }
+.art-kruggar { background: radial-gradient(70% 90% at 70% 20%, #8b7bff, #4c3bd6 55%, #1a1150); }
 .art-chekueit { background: radial-gradient(70% 90% at 70% 20%, #2d6b5e, #0f2e2a 65%, #08110f); }
 .art-bankspace { background: radial-gradient(70% 90% at 30% 80%, #ff7aa8, #c2185b 55%, #4a0826); }
 .art-betalife { background: radial-gradient(80% 90% at 50% 0%, #9fe4ff, #3a8dde 60%, #1c3f8a); }

@@ -146,6 +146,73 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "kruggar",
+    title: "Kruggar",
+    description:
+      "Kruggar is a cross-platform personal AI agent, not a chatbot. One brain in the cloud (Kruggar Core) turns an instruction into a plan of tool calls, checks each one against permissions and risk, runs it, verifies the result independently and reports back, across connected accounts and paired devices.",
+    tags: ["Python", "FastAPI", "PostgreSQL", "Next.js", "TypeScript", "Gemini"],
+    category: "AI / Personal Agent Platform",
+    // Links intentionally left out: project details only.
+    status: "In progress",
+    featured: true,
+    caseStudy: {
+      problem:
+        "Most AI assistants can talk but can't safely act. Kruggar is built to act on a person's behalf across their accounts (Google, later Microsoft) and their own devices (Windows, Android, macOS, iOS), while keeping them in control: every action is permission-checked and risk-gated, risky steps wait for confirmation or a password re-check, and nothing is reported as done until it has been verified independently.",
+      role: "I design and build Kruggar end to end: the system architecture, the Python/FastAPI core API, the orchestrator, the security model, the database schema and migrations, and the Next.js Control Center web app.",
+      features: [
+        { name: "Auth: register, login, refresh-token rotation with reuse detection, step-up re-auth, rate limiting", status: "Implemented" },
+        { name: "Orchestrator: plan → grants check → risk gate → execute → independent verify → report", status: "Implemented" },
+        { name: "Pause and resume on confirmation, decline, supersede and cancel", status: "Implemented" },
+        { name: "Encrypted long-term memory with model tools and a user API", status: "Implemented" },
+        { name: "Audit log and per-user settings", status: "Implemented" },
+        { name: "Control Center web: chat with inline approval cards, task timeline, approvals, memory manager, audit log", status: "Implemented" },
+        { name: "Background workers and live task streaming over WebSocket", status: "Planned" },
+        { name: "Voice: push-to-talk and spoken replies", status: "Planned" },
+        { name: "Google ecosystem: Calendar, Gmail, Contacts, Drive", status: "Planned" },
+        { name: "Paired device agents: Windows, Android, macOS, iOS", status: "Planned" },
+      ],
+      architecture: [
+        "Next.js Control Center (httpOnly-cookie session proxy)",
+        "FastAPI core API",
+        "Orchestrator: plan, risk gate, execute, verify",
+        "Gemini (behind a provider adapter)",
+        "PostgreSQL (async SQLAlchemy, Alembic)",
+      ],
+      decisions: [
+        {
+          decision: "A custom, explicit orchestration state machine",
+          alternatives: "LangGraph or another agent framework",
+          why: "Kruggar needs a persisted pause and resume for confirmations, an independent verify step and per-call risk gating. A small explicit loop is easier to audit and test than a framework graph.",
+          tradeOff: "Parallel branches would have to be built by hand if they're ever needed.",
+        },
+        {
+          decision: "Every tool verifies its own effect",
+          why: "Each tool declares a risk level and the grants it needs, and implements verify() separately from run(). verify() reads the result back instead of echoing run()'s claim, so the agent can't report an action it didn't actually complete.",
+        },
+        {
+          decision: "The browser never holds core tokens",
+          why: "Next.js route handlers keep the access and refresh tokens in httpOnly cookies and forward requests to the core. Because the core treats a reused refresh token as theft and revokes every session, the web app refreshes through one shared request.",
+        },
+        {
+          decision: "Device agents dial out; the model stays in the cloud",
+          why: "Paired device agents hold no LLM and no cloud tokens. They connect out to the core over WebSocket (no open inbound ports) and accept only signed commands for capabilities granted on that device.",
+        },
+      ],
+      timeline: [
+        { label: "Architecture and phased plan", date: "Dec 2026" },
+        { label: "Core API (auth, orchestrator, memory, audit) with Gemini", date: "Dec 2026" },
+        { label: "Control Center web app", date: "Dec 2026" },
+      ],
+      improvements: [
+        "Background workers, retries and streamed task events over WebSocket",
+        "Voice with push-to-talk and spoken replies",
+        "Reminders delivered by web push",
+        "Google Calendar, Gmail, Contacts and Drive integrations",
+        "Native device agents for Windows, Android, macOS and iOS",
+      ],
+    },
+  },
+  {
     slug: "maiukha",
     title: "Maiukha",
     description:
