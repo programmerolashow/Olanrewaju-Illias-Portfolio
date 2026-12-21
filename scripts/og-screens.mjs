@@ -1,7 +1,8 @@
 /**
- * Link-preview images that show the real page: screenshots every fixed page and project page at 1200x630 into
- * public/og/screens/<name>.jpg (pages by key, e.g. roadmap.jpg; projects by slug). vite.config.ts uses them as
- * og:image, falling back to public/og/projects/<slug>.jpg and then og-image.jpg.
+ * Link-preview images that show the real page, in the new design (V2): screenshots every fixed page and project
+ * page at /v2/... into public/og/screens/<name>.jpg (pages by key, e.g. roadmap.jpg; projects by slug) at 1200x630.
+ * vite.config.ts uses them as og:image for both designs, falling back to public/og/projects/<slug>.jpg and then
+ * og-image.jpg. The home page keeps its own designed card, public/og-image.jpg, which this script never touches.
  *
  *   npm run og:screens                                  every page, from the live site (site.url)
  *   npm run og:screens -- --only chekueit,betalife      just these pages/projects
@@ -34,9 +35,10 @@ const only = arg("only")?.split(",").map((s) => s.trim());
 // Time for fonts, images and entrance animations to settle before the shot (raise for photo-heavy pages).
 const SETTLE_MS = Number(arg("settle") ?? 4500);
 
+// Every page is shot in V2, at its /v2 twin of the classic route.
 const targets = [
-  ...Object.entries(pageRoutes).map(([key, route]) => ({ name: key, route })),
-  ...projects.map((p) => ({ name: p.slug, route: `/projects/${p.slug}` })),
+  ...Object.entries(pageRoutes).map(([key, route]) => ({ name: key, route: `/v2${route}` })),
+  ...projects.map((p) => ({ name: p.slug, route: `/v2/projects/${p.slug}` })),
 ].filter((t) => !only || only.includes(t.name));
 
 const browsers = [
@@ -112,14 +114,20 @@ const once = (method, timeout = 30000) =>
 try {
   await send("Page.enable");
   await send("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: 1, mobile: false });
-  // Skip the zip intro and the site tour, as a returning visitor would see the page.
+  // Skip the zip intro and the site tour, as a returning visitor would see the page; stay on V2 and hide the
+  // design-switch banner, so the shot is the page itself.
   await send("Page.addScriptToEvaluateOnNewDocument", {
-    source: `try { sessionStorage.setItem("zipper-opened", "1"); localStorage.setItem("site-tour-done", "1"); } catch {}`,
+    source: `try {
+      sessionStorage.setItem("zipper-opened", "1");
+      localStorage.setItem("site-tour-done", "1");
+      localStorage.setItem("oi_ui_version", "v2");
+      for (const ph of ["trial", "countdown", "retired"]) localStorage.setItem("oi_design_banner_snooze:v2:" + ph, String(Date.now() + 864e5));
+    } catch {}`,
   });
 
   mkdirSync(OUT, { recursive: true });
   for (const t of targets) {
-    const url = `${base}${t.route}`;
+    const url = `${base}${t.route}?ui=v2`;
     const loaded = once("Page.loadEventFired");
     await send("Page.navigate", { url });
     await loaded;
