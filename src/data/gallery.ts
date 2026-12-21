@@ -63,6 +63,26 @@ export interface GalleryItem {
 }
 
 export const gallery: GalleryItem[] = [
+  // Kwara AI Summit 2.0 (Dec 2026)
+  ...(
+    [
+      ["hackathon-card", "Kwara AI Summit 2.0", "Hackathon participant at Kwara AI Summit 2.0", "Events", "tall", "center 35%"],
+      ["builders", "Builders at Kwara AI Summit", "With fellow builders at Ilorin Innovation Hub", "Community", "large", "center 60%"],
+      ["portrait", "Agentic AI, Day One", "At the Kwara AI Summit 2.0 backdrop", "Portraits", "tall", "center 30%"],
+      ["thumbs-up", "Thumbs Up for Agentic AI", "Building Skills, Creating Opportunities", "Portraits", "tall", "center 30%"],
+      ["backdrop", "Kwara AI Summit 2.0", "Two days of AI at Ilorin Innovation Hub", "Portraits", "tall", "center 30%"],
+    ] as const
+  ).map(([file, title, caption, category, size, focus]): GalleryItem => ({
+    type: "image",
+    src: `/gallery/kwara-ai-summit-2026-${file}.webp`,
+    title,
+    caption,
+    category,
+    date: "Dec 2026",
+    location: "Ilorin Innovation Hub, Kwara State",
+    size,
+    focus,
+  })),
   // DevFest Ilorin 2026
   {
     type: "image",
